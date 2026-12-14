@@ -1,0 +1,119 @@
+metadata:
+  generated: "2026-12-14"
+  source_spec: "User-provided objective and answers to scope questions"
+  target_plan: "plan.md"
+
+summary:
+  total_requirements: 6
+  covered_requirements: 6
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Search and export subnet configurations from a pretrained VGG19 channel-width supernet."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2 and Phase-4"
+      phase_name: "Supernet preparation and export"
+      items:
+        - item_id: "2.1"
+          description: "Prepare a reusable CIFAR-100 VGG supernet checkpoint."
+        - item_id: "2.2"
+          description: "Validate channel configurations and resource estimators."
+        - item_id: "4.1"
+          description: "Export a compact subnet artifact."
+    notes: ""
+  - req_id: "REQ-002"
+    req_description: "Enforce user-specified parameter-count and MAC limits."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1 through Phase-3"
+      phase_name: "Constraints and search"
+      items:
+        - item_id: "1.1"
+          description: "Define user-facing constraints and result contract."
+        - item_id: "2.2"
+          description: "Validate channel configurations and resource estimators."
+        - item_id: "3.1"
+          description: "Generate only resource-feasible candidates."
+        - item_id: "3.3"
+          description: "Enforce acceptance and return explicit outcomes."
+    notes: ""
+  - req_id: "REQ-003"
+    req_description: "Keep CIFAR-100 validation top-1 within 1 percentage point of the full-width reference by default."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1 through Phase-3"
+      phase_name: "Baseline and accuracy-constrained search"
+      items:
+        - item_id: "1.2"
+          description: "Create a leakage-safe accuracy baseline."
+        - item_id: "2.1"
+          description: "Prepare a reusable CIFAR-100 VGG supernet checkpoint."
+        - item_id: "3.2"
+          description: "Implement a time-aware, multi-fidelity ranker."
+        - item_id: "3.3"
+          description: "Enforce acceptance and return explicit outcomes."
+    notes: ""
+  - req_id: "REQ-004"
+    req_description: "Enforce a user-specified wall-clock budget for search and ranking, excluding supernet preparation."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1, Phase-3, and Phase-4"
+      phase_name: "Time-bounded search and benchmarking"
+      items:
+        - item_id: "1.1"
+          description: "Define user-facing constraints and result contract."
+        - item_id: "3.2"
+          description: "Implement a time-aware, multi-fidelity ranker."
+        - item_id: "3.3"
+          description: "Enforce acceptance and return explicit outcomes."
+        - item_id: "4.2"
+          description: "Benchmark, document, and reproduce the workflow."
+    notes: ""
+  - req_id: "REQ-005"
+    req_description: "Improve candidate search/ranking efficiency and select the best compliant candidate."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1, Phase-3, and Phase-4"
+      phase_name: "Search, ranking, and comparison"
+      items:
+        - item_id: "1.1"
+          description: "Define user-facing constraints and result contract."
+        - item_id: "3.1"
+          description: "Generate only resource-feasible candidates."
+        - item_id: "3.2"
+          description: "Implement a time-aware, multi-fidelity ranker."
+        - item_id: "3.3"
+          description: "Enforce acceptance and return explicit outcomes."
+        - item_id: "4.2"
+          description: "Benchmark, document, and reproduce the workflow."
+    notes: ""
+  - req_id: "REQ-006"
+    req_description: "Produce reproducible candidate records, explicit infeasibility outcomes, and a compact selected model."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1, Phase-3, and Phase-4"
+      phase_name: "Result contract and deliverables"
+      items:
+        - item_id: "1.1"
+          description: "Define user-facing constraints and result contract."
+        - item_id: "1.2"
+          description: "Create a leakage-safe accuracy baseline."
+        - item_id: "3.3"
+          description: "Enforce acceptance and return explicit outcomes."
+        - item_id: "4.1"
+          description: "Export a compact subnet artifact."
+        - item_id: "4.2"
+          description: "Benchmark, document, and reproduce the workflow."
+    notes: ""
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "No checked-in feature specification or constitution was supplied; requirement IDs are derived from the user's objective and confirmed scope."

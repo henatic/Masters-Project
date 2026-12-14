@@ -1,0 +1,128 @@
+metadata:
+  generated: "2026-12-14"
+  source_plan: "plan.md"
+  target_tasks: "plan.md (Implementation Tasks section)"
+
+summary:
+  total_plan_items: 9
+  covered_plan_items: 9
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 10
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Phase-1"
+    phase_name: "Foundational contracts and baseline"
+    items:
+      - item_id: "1.1"
+        description: "Define user-facing constraints and result contract."
+        tasks:
+          - task_id: "T001"
+            description: "Confirm supported PyTorch/torchvision versions, add validated VGG search CLI arguments and a documented candidate/result schema in search_vgg.py, and test invalid constraint inputs in tests/test_search_vgg.py."
+        notes: ""
+      - item_id: "1.2"
+        description: "Create a leakage-safe accuracy baseline."
+        tasks:
+          - task_id: "T002"
+            description: "Implement deterministic CIFAR-100 train/validation/test partitioning and full-width baseline measurement in search_vgg.py; test split reproducibility and ensure test data is never read by search evaluation in tests/test_search_vgg.py."
+        notes: ""
+  - phase_id: "Phase-2"
+    phase_name: "Prepare and measure the pretrained VGG supernet"
+    items:
+      - item_id: "2.1"
+        description: "Prepare a reusable CIFAR-100 VGG supernet checkpoint."
+        tasks:
+          - task_id: "T003"
+            description: "Create train_vgg_supernet.py to initialize pretrained VGG19 convolution weights, adapt and train the CIFAR-100 classifier/shared weights, and save the checkpoint plus baseline metadata."
+        notes: ""
+      - item_id: "2.2"
+        description: "Validate channel configurations and resource estimators."
+        tasks:
+          - task_id: "T004"
+            description: "Implement and unit-test legal width validation and candidate parameter/MAC estimators in reward.py and tests/test_vgg_cost.py."
+        notes: ""
+  - phase_id: "Phase-3"
+    phase_name: "Search and ranking under constraints"
+    items:
+      - item_id: "3.1"
+        description: "Generate only resource-feasible candidates."
+        tasks:
+          - task_id: "T005"
+            description: "Implement deterministic candidate generation and parameter/MAC feasibility filtering in search_vgg.py; test feasibility boundaries and repeatability in tests/test_search_vgg.py."
+        notes: ""
+      - item_id: "3.2"
+        description: "Implement a time-aware, multi-fidelity ranker."
+        tasks:
+          - task_id: "T006"
+            description: "Implement proxy evaluation, shortlist ranking, and full-validation evaluation in search_vgg.py; test ranking behavior in tests/test_search_vgg.py."
+          - task_id: "T007"
+            description: "Add wall-clock budget enforcement and incremental persistence of evaluated candidates and best-so-far results in search_vgg.py; test timeout and resume-safe outputs in tests/test_search_vgg.py."
+        notes: ""
+      - item_id: "3.3"
+        description: "Enforce acceptance and return explicit outcomes."
+        tasks:
+          - task_id: "T008"
+            description: "Enforce accuracy/resource acceptance rules and return explicit success or no-feasible-candidate results in search_vgg.py; test both feasible and infeasible outcomes in tests/test_search_vgg.py."
+        notes: ""
+  - phase_id: "Phase-4"
+    phase_name: "Export and validate the selected architecture"
+    items:
+      - item_id: "4.1"
+        description: "Export a compact subnet artifact."
+        tasks:
+          - task_id: "T009"
+            description: "Implement compact subnet extraction and dynamic-versus-compact logit equivalence validation in export_vgg.py."
+        notes: ""
+      - item_id: "4.2"
+        description: "Benchmark, document, and reproduce the workflow."
+        tasks:
+          - task_id: "T010"
+            description: "Add equal-time benchmark runs in run_search_benchmarks.py and document setup, commands, outputs, and limitations in README.md."
+        notes: ""
+
+missing_plan_items: []
+orphan_tasks: []
+
+upstream_trace:
+  - plan_item: "1.1"
+    source_requirements: ["REQ-002", "REQ-004", "REQ-005", "REQ-006"]
+    tasks: ["T001"]
+    full_trace: "REQ-002,REQ-004,REQ-005,REQ-006 -> Phase-1.1 -> T001"
+  - plan_item: "1.2"
+    source_requirements: ["REQ-003", "REQ-006"]
+    tasks: ["T002"]
+    full_trace: "REQ-003,REQ-006 -> Phase-1.2 -> T002"
+  - plan_item: "2.1"
+    source_requirements: ["REQ-001", "REQ-003"]
+    tasks: ["T003"]
+    full_trace: "REQ-001,REQ-003 -> Phase-2.1 -> T003"
+  - plan_item: "2.2"
+    source_requirements: ["REQ-001", "REQ-002"]
+    tasks: ["T004"]
+    full_trace: "REQ-001,REQ-002 -> Phase-2.2 -> T004"
+  - plan_item: "3.1"
+    source_requirements: ["REQ-002", "REQ-005"]
+    tasks: ["T005"]
+    full_trace: "REQ-002,REQ-005 -> Phase-3.1 -> T005"
+  - plan_item: "3.2"
+    source_requirements: ["REQ-003", "REQ-004", "REQ-005"]
+    tasks: ["T006", "T007"]
+    full_trace: "REQ-003,REQ-004,REQ-005 -> Phase-3.2 -> T006,T007"
+  - plan_item: "3.3"
+    source_requirements: ["REQ-003", "REQ-004", "REQ-005", "REQ-006"]
+    tasks: ["T008"]
+    full_trace: "REQ-003,REQ-004,REQ-005,REQ-006 -> Phase-3.3 -> T008"
+  - plan_item: "4.1"
+    source_requirements: ["REQ-001", "REQ-006"]
+    tasks: ["T009"]
+    full_trace: "REQ-001,REQ-006 -> Phase-4.1 -> T009"
+  - plan_item: "4.2"
+    source_requirements: ["REQ-004", "REQ-005", "REQ-006"]
+    tasks: ["T010"]
+    full_trace: "REQ-004,REQ-005,REQ-006 -> Phase-4.2 -> T010"
+
+validation:
+  passed: true
+  errors: []
+  warnings: []
