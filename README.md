@@ -1,3 +1,7 @@
+# Master's Project
+## Important Note
+This project was originally from a [Teacher Free Knowledge Distillation (TF-KD) Repo](https://github.com/lliai/Teacher-free-Distillation).  Then I forked the repo to implement a [Neural Architecture Search (NAS) and TF-KD scheme](https://github.com/henatic/TF-FD-lliai).
+
 # Teacher-free Feature Distillation
 
 This project provides Pytorch implementation for [Self-Regulated Feature Learning via Teacher-free Feature Distillation](https://lilujunai.github.io/Teacher-free-Distillation/).
